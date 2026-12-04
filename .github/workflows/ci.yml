@@ -1,0 +1,69 @@
+# Every claim in the README is executed on a clean machine on every push:
+# the test suite (incl. tests/test_claims.py: SUBMISSION.md numbers == results/*_full.json),
+# the one-command run under the 3-minute budget, and the Docker image the reviewers will use.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests + make run (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install pinned test dependencies (runtime needs none)
+        run: pip install -r requirements-dev.lock
+      - name: test suite
+        run: make test
+      - name: one-command run within the 3-minute budget
+        run: timeout 180 make run
+      - name: determinism - a second run reproduces the evaluation bit-for-bit
+        run: |
+          python - <<'EOF'
+          import json
+          drop = ("lat_p50_us", "lat_p99_us", "lat_p999_us")   # wall-clock timings legitimately differ
+          def load():
+              t = json.load(open("results/evaluation_quick.json"))["table"]
+              return {s: {a: {k: v for k, v in m.items() if k not in drop} for a, m in ba.items()} for s, ba in t.items()}
+          json.dump(load(), open("first.json", "w"))
+          EOF
+          PYTHONPATH=src python -m yubi_mm evaluate --seeds 4 --tag quick > /dev/null
+          python - <<'EOF'
+          import json
+          drop = ("lat_p50_us", "lat_p99_us", "lat_p999_us")
+          t = json.load(open("results/evaluation_quick.json"))["table"]
+          now = {s: {a: {k: v for k, v in m.items() if k not in drop} for a, m in ba.items()} for s, ba in t.items()}
+          assert now == json.load(open("first.json")), "evaluation is not deterministic"
+          print("deterministic: identical metrics on re-run")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12'
+        with:
+          name: report-quick
+          path: results/report_quick.html
+
+  docker:
+    name: docker build + run (what the reviewers will execute)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: docker build -t yubi-mm .
+      - name: run within the 3-minute budget
+        run: timeout 180 docker run --rm yubi-mm
+      - name: test suite inside the image
+        run: docker run --rm yubi-mm python -m pytest
