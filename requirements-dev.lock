@@ -1,0 +1,6 @@
+# Test-time dependencies only (the engine, agent, simulator and CLI use the standard library).
+# Verified together on CPython 3.13.7; pure-Python wheels, so also valid on the 3.12 Docker image.
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.6.0
+pytest==9.1.1

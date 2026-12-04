@@ -1,0 +1,11 @@
+[project]
+name = "yubi-mm"
+version = "1.0.0"
+description = "Adversarially robust market-making agent + exchange simulator (Yubi challenge, problem 3)"
+requires-python = ">=3.11"
+dependencies = []                      # runtime is pure standard library by design
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
