@@ -1,0 +1,105 @@
+{
+ "bid_ask_bounce": {
+  "real_markets": "1-step mid changes are negatively autocorrelated (Roll 1984)",
+  "per_regime": {
+   "calm": -0.2843119728759737,
+   "news_jumps": -0.11186367252853978,
+   "vol_spike": -0.1343695478663934,
+   "toxic_burst": -0.21193464422523361,
+   "random_mix": -0.10306509237594749
+  },
+  "holds_in": [
+   "calm",
+   "news_jumps",
+   "vol_spike",
+   "toxic_burst",
+   "random_mix"
+  ]
+ },
+ "no_linear_predictability": {
+  "real_markets": "|autocorrelation| of 10-step returns is small (Cont 2001)",
+  "per_regime": {
+   "calm": -0.08945466634096752,
+   "news_jumps": 0.04108419642363379,
+   "vol_spike": 0.06008248063804587,
+   "toxic_burst": 0.31800165528705016,
+   "random_mix": -0.04431039862250354
+  },
+  "holds_in": [
+   "calm",
+   "news_jumps",
+   "vol_spike",
+   "random_mix"
+  ]
+ },
+ "heavy_tails": {
+  "real_markets": "10-step returns have excess kurtosis well above 0 (Cont 2001)",
+  "per_regime": {
+   "calm": -0.12230514093112266,
+   "news_jumps": 6.869800757668299,
+   "vol_spike": 3.051335592638279,
+   "toxic_burst": 1.0370638043944842,
+   "random_mix": 2.9456887557284004
+  },
+  "holds_in": [
+   "news_jumps",
+   "vol_spike",
+   "toxic_burst",
+   "random_mix"
+  ]
+ },
+ "volatility_clustering": {
+  "real_markets": "|10-step returns| are positively autocorrelated (Cont 2001)",
+  "per_regime": {
+   "calm": -0.048058547055832436,
+   "news_jumps": 0.02868174821694573,
+   "vol_spike": 0.25271546238593934,
+   "toxic_burst": 0.21392823551112042,
+   "random_mix": 0.03608268909791914
+  },
+  "holds_in": [
+   "vol_spike",
+   "toxic_burst"
+  ]
+ },
+ "order_flow_persistence": {
+  "real_markets": "order signs are positively autocorrelated, lag-1 ~0.3+ (Lillo & Farmer 2004)",
+  "per_regime": {
+   "calm": 0.0022663537953538137,
+   "news_jumps": 0.020360561670666785,
+   "vol_spike": 0.038205268330768455,
+   "toxic_burst": 0.2682245516670009,
+   "random_mix": -0.011040266431228475
+  },
+  "holds_in": [
+   "toxic_burst"
+  ]
+ },
+ "impact_positive": {
+  "real_markets": "an order moves the mid in its direction (Bouchaud et al. 2009)",
+  "per_regime": {
+   "calm": -0.0028219599794766545,
+   "news_jumps": 0.2197007481296758,
+   "vol_spike": 0.27432368296155674,
+   "toxic_burst": 0.29794385132463425,
+   "random_mix": 0.1497079618813403
+  },
+  "holds_in": [
+   "news_jumps",
+   "vol_spike",
+   "toxic_burst",
+   "random_mix"
+  ]
+ },
+ "impact_concave": {
+  "real_markets": "impact grows slower than order size (square-root law): (big/small impact) / (big/small size) < 1; inf = small orders move nothing",
+  "per_regime": {
+   "calm": 2.2752269695096152,
+   "news_jumps": Infinity,
+   "vol_spike": 12.789793048020893,
+   "toxic_burst": Infinity,
+   "random_mix": 1.9372597005971695
+  },
+  "holds_in": []
+ }
+}

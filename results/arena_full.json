@@ -1,0 +1,186 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "agents": [
+  "fixed_spread",
+  "as_microprice",
+  "as_mid",
+  "shield_mm"
+ ],
+ "by_scenario": {
+  "calm": {
+   "mean_pnl": {
+    "fixed_spread": 506.96666666666664,
+    "as_microprice": 48.75,
+    "as_mid": -70.08333333333333,
+    "shield_mm": 55.38333333333333
+   },
+   "shield_first": 0.03333333333333333,
+   "vs_best_rival": [
+    -460.95,
+    -542.6666666666666,
+    -372.35
+   ]
+  },
+  "news_jumps": {
+   "mean_pnl": {
+    "fixed_spread": -896.05,
+    "as_microprice": -1325.8,
+    "as_mid": -1823.8666666666666,
+    "shield_mm": -448.31666666666666
+   },
+   "shield_first": 0.7,
+   "vs_best_rival": [
+    302.8666666666667,
+    119.95,
+    485.48333333333335
+   ]
+  },
+  "toxic_burst": {
+   "mean_pnl": {
+    "fixed_spread": -3094.85,
+    "as_microprice": -185.28333333333333,
+    "as_mid": -584.7833333333333,
+    "shield_mm": -112.91666666666667
+   },
+   "shield_first": 0.7333333333333333,
+   "vs_best_rival": [
+    72.36666666666666,
+    42.983333333333334,
+    102.65
+   ]
+  },
+  "vol_spike": {
+   "mean_pnl": {
+    "fixed_spread": -1424.4666666666667,
+    "as_microprice": -890.5,
+    "as_mid": -1325.0333333333333,
+    "shield_mm": -459.3
+   },
+   "shield_first": 0.9333333333333333,
+   "vs_best_rival": [
+    383.43333333333334,
+    316.25,
+    446.1666666666667
+   ]
+  },
+  "inventory_trap": {
+   "mean_pnl": {
+    "fixed_spread": 44.65,
+    "as_microprice": -308.6333333333333,
+    "as_mid": -506.48333333333335,
+    "shield_mm": -81.96666666666667
+   },
+   "shield_first": 0.3,
+   "vs_best_rival": [
+    -180.18333333333334,
+    -288.1166666666667,
+    -62.46666666666667
+   ]
+  },
+  "spoofing": {
+   "mean_pnl": {
+    "fixed_spread": 437.31666666666666,
+    "as_microprice": -433.23333333333335,
+    "as_mid": -599.1666666666666,
+    "shield_mm": -144.93333333333334
+   },
+   "shield_first": 0.06666666666666667,
+   "vs_best_rival": [
+    -582.25,
+    -729.9,
+    -424.26666666666665
+   ]
+  },
+  "random_mix": {
+   "mean_pnl": {
+    "fixed_spread": -1417.05,
+    "as_microprice": -877.5166666666667,
+    "as_mid": -1421.7666666666667,
+    "shield_mm": -517.2833333333333
+   },
+   "shield_first": 0.6666666666666666,
+   "vs_best_rival": [
+    127.1,
+    -177.5,
+    411.3833333333333
+   ]
+  }
+ },
+ "total": {
+  "fixed_spread": -5843.483333333334,
+  "as_microprice": -3972.2166666666662,
+  "as_mid": -6331.183333333333,
+  "shield_mm": -1709.3333333333335
+ },
+ "markout_per_lot": {
+  "fixed_spread": -0.29926254249567297,
+  "as_microprice": -0.38636029158305607,
+  "as_mid": -0.6664329368156034,
+  "shield_mm": -0.5352944256397779
+ },
+ "ablations": {
+  "D5+D6 (market-wide GM, lots)": {
+   "spec": "shield_mm?use_gm=0&use_lot_sizing=0",
+   "delta": [
+    169.78333333333333,
+    87.56666666666666,
+    260.8
+   ]
+  },
+  "double size (base_qty 6)": {
+   "spec": "shield_mm?base_qty=6",
+   "delta": [
+    1941.0166666666667,
+    1795.9333333333334,
+    2097.35
+   ]
+  },
+  "D7 (predicted-move pull)": {
+   "spec": "shield_no_pred_pull",
+   "delta": [
+    60.21666666666667,
+    6.783333333333333,
+    109.25
+   ]
+  },
+  "all defences off": {
+   "spec": "shield_base",
+   "delta": [
+    1415.9666666666667,
+    1297.65,
+    1545.1
+   ]
+  }
+ }
+}
