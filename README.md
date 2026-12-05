@@ -71,17 +71,20 @@ intervals, equity, inventory, and quotes against the hidden fair value.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph W["Simulated venue (world.py)"]
+        direction LR
         F["Order flow: noise, informed,<br/>spoofer, predator, manipulator"] --> X["Exchange: price-time book,<br/>self-trade prevention,<br/>integer accounting"]
         B["Background makers<br/>(lagged prices)"] --> X
     end
-    X -- "Observation: depth, tape,<br/>own fills, position" --> E
     subgraph S["ShieldMM (agent.py)"]
+        direction LR
         E["Online estimators<br/>D1 D2 D3 D5 D6"] --> Q["Avellaneda–Stoikov quotes<br/>+ D4 inventory, D7 pull"]
     end
-    Q -- "Decision: bid / ask,<br/>optional IOC unwind" --> R["RiskGate (risk.py): position cap,<br/>price collar, no-cross, kill-switch"]
-    R -- "orders, after latency" --> X
+    R["RiskGate (risk.py): position cap,<br/>price collar, no-cross, kill-switch"]
+    W -- "Observation: depth, tape, own fills, position" --> S
+    S -- "Decision: bid / ask, optional IOC unwind" --> R
+    R -- "orders, after latency" --> W
 ```
 
 Each step: decisions that have finished travelling reach the venue **through the RiskGate**, re-checked against
