@@ -62,8 +62,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: build
-        run: docker build -t yubi-mm .
+        run: docker build -t shieldmm .
       - name: run within the 3-minute budget
-        run: timeout 180 docker run --rm yubi-mm
+        run: timeout 180 docker run --rm shieldmm
       - name: test suite inside the image
-        run: docker run --rm yubi-mm python -m pytest
+        run: docker run --rm shieldmm python -m pytest

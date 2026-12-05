@@ -128,6 +128,37 @@ def test_latency_and_throughput_claims():
     assert kops == pytest.approx(BN["ops_per_sec"] / 1000, abs=ROUND)
 
 
+# ------------------------------------------------------------------ README.md headline table
+RD = re.sub(r"(?<=\d),(?=\d{3}\b)", "", (ROOT / "README.md").read_text(encoding="utf-8").replace("−", "-"))
+
+
+def test_readme_headline_results_match_data():
+    got = _nums(r"ShieldMM \*\*(-?\d+)\*\* · textbook AS (-?\d+) · fixed-spread (-?\d+) · AS-mid (-?\d+)", RD)
+    assert got == pytest.approx([AR["total"][a] for a in ("shield_mm", "as_microprice", "fixed_spread", "as_mid")],
+                                abs=ROUND)
+    r = T["random_mix"]
+    got = _nums(r"ShieldMM \*\*(\d+) / (\d+)\*\* · AS-mid (\d+) / (\d+)", RD)
+    assert got == pytest.approx([r["shield_mm"]["pnl_mean"], r["shield_mm"]["max_dd"],
+                                 r["as_mid"]["pnl_mean"], r["as_mid"]["max_dd"]], abs=ROUND)
+    w, wm, k, km = _nums(r"\*\*(-?\d+)\*\* vs (-?\d+) · \*\*(\d+)\*\* vs (\d+)", RD)
+    assert [w, wm] == pytest.approx([r["shield_mm"]["pnl_worst"], r["as_mid"]["pnl_worst"]], abs=ROUND)
+    assert [k, km] == [r["shield_mm"]["kills"], r["as_mid"]["kills"]]
+    assert "wins all 7 regimes (Holm-adjusted p < 0.05)" in RD
+    assert all(v["lo"] > 0 and v["p_holm"] < 0.05 for v in PAIRED["as_microprice"].values())
+    opt = RT["attacks"]["optimised_attack"]
+    got = _nums(r"ShieldMM (-?\d+) → \*\*\+(\d+)\*\* per episode \(without D7: (-?\d+)\)", RD)
+    assert got == pytest.approx([opt["shield_mm"]["control"], opt["shield_mm"]["attacked"],
+                                 opt["shield_no_pred_pull"]["attacked"]], abs=ROUND)
+    pay, n, cost = _nums(r"\*\*(\d+) of (\d+)\*\*: the most damaging costs the attacker (\d+) per episode", RD)
+    assert [pay, n] == [XP["n_paying"], XP["n_attacks"]]
+    assert cost == pytest.approx(-XP["confirmed"]["worst"]["agents"]["shield_mm"]["attacker_pnl"], abs=ROUND)
+    n, floor_pct = _nums(r"each of (\d+) parameters ×0\.5 / ×1\.5 keeps ≥ (\d+)% of PnL", RD)
+    rows = SN["perturbations"].values()
+    assert n == len(SENS_PARAMS) and floor_pct == math.floor(min(r["retained"] for r in rows) * 100)
+    assert _nums(r"`decide` p99 (\d+) µs", RD)[0] == pytest.approx(BN["decide_p99_us"], abs=ROUND)
+    assert _nums(r"reproduces (\d) of 7 stylized facts", RD)[0] == _nums(r"reproduces (\d) of 7 stylized facts")[0]
+
+
 def test_test_count_claim(request):
     files = {p.name for p in (ROOT / "tests").glob("test_*.py")}
     if files - {item.path.name for item in request.session.items}:

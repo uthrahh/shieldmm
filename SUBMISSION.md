@@ -35,7 +35,7 @@ D5/D6 came from diagnosing arena losses, D7 from the attack optimiser (§6).
 - Zero-sum cash, position and fees; no double fills; bit-for-bit determinism.
 - Crashing strategies contained; gapped, duplicate or crossed feeds trigger degraded mode.
 
-99 tests, including hostile-strategy and differential book fuzz, **known-answer estimator tests** (λ̂ → κ(1+ρ)(1−ρ²); D5 → αJ), and a claims test recomputing every number below from `results/`. CI: Python 3.11–3.13, Docker.
+100 tests, including hostile-strategy and differential book fuzz, **known-answer estimator tests** (λ̂ → κ(1+ρ)(1−ρ²); D5 → αJ), and a claims test recomputing every number below from `results/`. CI: Python 3.11–3.13, Docker.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 CPython 3.13.7, 4,000-step episodes, **30 held-out seeds** (tuned on 1000–1005). Six designed regimes plus **random_mix**, a new untuned market per seed.

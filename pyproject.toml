@@ -1,9 +1,23 @@
 [project]
-name = "yubi-mm"
+name = "shieldmm"
 version = "1.0.0"
-description = "Adversarially robust market-making agent + exchange simulator (Yubi challenge, problem 3)"
+description = "Adversarially robust market-making agent, exchange simulator and attack optimiser"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Pavithra Uthrah R.K" }]
+keywords = ["market-making", "avellaneda-stoikov", "order-book", "adversarial", "simulation"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
 requires-python = ">=3.11"
 dependencies = []                      # runtime is pure standard library by design
+
+[project.urls]
+Repository = "https://github.com/uthrahh/shieldmm"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

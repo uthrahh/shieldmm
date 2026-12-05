@@ -1,4 +1,4 @@
-# One-command execution:  make run      (or: docker build -t yubi-mm . && docker run --rm yubi-mm)
+# One-command execution:  make run      (or: docker build -t shieldmm . && docker run --rm shieldmm)
 PY ?= python3
 export PYTHONPATH := src
 
@@ -42,4 +42,4 @@ explain:        ## why did the agent quote that? (news jump, step 218)
 	$(PY) -m yubi_mm explain
 
 docker:
-	docker build -t yubi-mm . && docker run --rm yubi-mm
+	docker build -t shieldmm . && docker run --rm shieldmm
