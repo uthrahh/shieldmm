@@ -1,9 +1,9 @@
 # Problem 3 – Adversarial Market-Making Agent (ShieldMM)
 
-**Candidate Name:** [Full Name]
-**Institution & Roll Identifier:** [VIT Chennai | Roll Number]
-**GitHub Repository Link:** [URL]
-**Target Commit Hash:** [SHA]
+**Candidate Name:** Pavithra Uthrah R K
+**Institution & Roll Identifier:** VIT Chennai | 23BCE1818
+**GitHub Repository Link:** https://github.com/uthrahh/shieldmm
+**Target Commit Hash:** 8865f32bcfa747ed3b575ca65bc690fb4edfca85
 
 ## 1. Problem Definition
 Quote two-sided liquidity profitably against informed traders, toxic floods, inventory traps, spoofing, manipulators and rival makers, with bounded drawdown and inventory.
